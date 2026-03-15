@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Мои результаты — TestPlatform{% endblock %}
+{% block body_class %}page-results{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="page__container">
+
+        <div class="page__header">
+            <div>
+                <h1 class="page__title">Мои результаты</h1>
+                <p class="page__subtitle">История всех прохождений тестов</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card__body">
+                {% if results %}
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Тест</th>
+                                <th>Предмет</th>
+                                <th>Результат</th>
+                                <th>Баллы</th>
+                                <th>Время</th>
+                                <th>Статус</th>
+                                <th>Дата</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for result in results %}
+                            <tr>
+                                <td><strong>{{ result.test.title }}</strong></td>
+                                <td>
+                                    <span class="badge badge--blue">
+                                        {{ result.test.subject.name }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="score-bar">
+                                        <div class="score-bar__fill
+                                            {% if result.score >= 80 %}score-bar__fill--green
+                                            {% elif result.score >= 60 %}score-bar__fill--yellow
+                                            {% else %}score-bar__fill--red{% endif %}"
+                                            style="width: {{ result.score }}%">
+                                        </div>
+                                        <span class="score-bar__text">{{ result.score }}%</span>
+                                    </div>
+                                </td>
+                                <td class="text-muted">
+                                    {{ result.earned_points }}/{{ result.total_points }}
+                                </td>
+                                <td class="text-muted">
+                                    {% set minutes = (result.time_spent // 60) %}
+                                    {% set seconds = (result.time_spent % 60) %}
+                                    {{ '%02d:%02d'|format(minutes, seconds) }}
+                                </td>
+                                <td>
+                                    {% if result.passed %}
+                                        <span class="badge badge--success">Сдано</span>
+                                    {% else %}
+                                        <span class="badge badge--danger">Не сдано</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-muted">
+                                    {{ result.started_at.strftime('%d.%m.%Y %H:%M') }}
+                                </td>
+                                <td>
+                                    <a href="{{ url_for('tests.result_detail', result_id=result.id) }}"
+                                       class="btn btn--ghost btn--sm">
+                                        <i class="fas fa-eye"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-chart-bar empty-state__icon"></i>
+                    <p class="empty-state__text">Вы ещё не проходили тесты</p>
+                    <a href="{{ url_for('tests.test_list') }}" class="btn btn--primary">
+                        Перейти к тестам
+                    </a>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

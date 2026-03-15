@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+
+{% block title %}Создать тест — TestPlatform{% endblock %}
+{% block body_class %}page-create-test{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="page__container page__container--narrow">
+
+        <div class="page__header">
+            <div>
+                <h1 class="page__title">Создать новый тест</h1>
+                <p class="page__subtitle">Заполните основные параметры теста</p>
+            </div>
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn--outline">
+                <i class="fas fa-arrow-left"></i> Назад
+            </a>
+        </div>
+
+        <div class="card">
+            <div class="card__body">
+                <form method="POST" action="{{ url_for('admin.create_test') }}" class="form">
+
+                    <div class="form-group">
+                        <label class="form-label" for="title">
+                            Название теста <span class="form-required">*</span>
+                        </label>
+                        <input type="text" id="title" name="title"
+                               class="form-input" placeholder="Например: Контрольная работа №1"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="description">Описание</label>
+                        <textarea id="description" name="description"
+                                  class="form-textarea" rows="3"
+                                  placeholder="Краткое описание теста..."></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label" for="subject_id">
+                                Предмет <span class="form-required">*</span>
+                            </label>
+                            <select id="subject_id" name="subject_id" class="form-select" required>
+                                <option value="">Выберите предмет</option>
+                                {% for subject in subjects %}
+                                <option value="{{ subject.id }}">{{ subject.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="time_limit">
+                                Время (минуты)
+                            </label>
+                            <input type="number" id="time_limit" name="time_limit"
+                                   class="form-input" value="30" min="1" max="300">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="passing_score">
+                                Мин. балл для сдачи (%)
+                            </label>
+                            <input type="number" id="passing_score" name="passing_score"
+                                   class="form-input" value="60" min="1" max="100">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <a href="{{ url_for('admin.dashboard') }}" class="btn btn--outline">
+                            Отмена
+                        </a>
+                        <button type="submit" class="btn btn--primary">
+                            <i class="fas fa-arrow-right"></i> Далее — добавить вопросы
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

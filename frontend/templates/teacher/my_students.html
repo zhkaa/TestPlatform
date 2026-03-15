@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Мои студенты — TestPlatform{% endblock %}
+{% block body_class %}page-students{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="page__container">
+        <div class="page__header">
+            <div>
+                <h1 class="page__title">Мои студенты</h1>
+                <p class="page__subtitle">Студенты, проходившие ваши тесты</p>
+            </div>
+            <a href="{{ url_for('teacher.dashboard') }}" class="btn btn--outline">
+                <i class="fas fa-arrow-left"></i> Назад
+            </a>
+        </div>
+        <div class="card">
+            <div class="card__body">
+                {% if students_data %}
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Студент</th>
+                                <th>Прохождений</th>
+                                <th>Сдано</th>
+                                <th>Средний балл</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in students_data %}
+                            <tr>
+                                <td class="text-muted">{{ loop.index }}</td>
+                                <td>
+                                    <div class="student-info">
+                                        <div class="student-info__avatar">{{ item.student.full_name[0].upper() }}</div>
+                                        <div>
+                                            <strong>{{ item.student.full_name }}</strong>
+                                            <div class="text-muted text-sm">@{{ item.student.username }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{ item.total }}</td>
+                                <td>{{ item.passed }}/{{ item.total }}</td>
+                                <td>
+                                    <span class="{% if item.avg_score >= 80 %}text-success{% elif item.avg_score >= 60 %}text-warning{% else %}text-danger{% endif %}">
+                                        {{ item.avg_score }}%
+                                    </span>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-users empty-state__icon"></i>
+                    <p class="empty-state__text">Пока никто не проходил ваши тесты</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

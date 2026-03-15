@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+
+{% block title %}Регистрация — TestPlatform{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<div class="auth">
+    <div class="auth__container">
+
+        <!-- Левая панель -->
+        <div class="auth__left">
+            <div class="auth__brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>TestPlatform</span>
+            </div>
+            <h2 class="auth__left-title">Присоединяйтесь!</h2>
+            <p class="auth__left-text">
+                Создайте аккаунт и получите доступ ко всем возможностям платформы.
+            </p>
+            <div class="auth__features">
+                <div class="auth__feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Бесплатная регистрация</span>
+                </div>
+                <div class="auth__feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Все тесты доступны сразу</span>
+                </div>
+                <div class="auth__feature">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Сохранение результатов</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Форма -->
+        <div class="auth__right">
+            <div class="auth__form-container">
+                <h1 class="auth__title">Регистрация</h1>
+                <p class="auth__subtitle">Заполните данные для создания аккаунта</p>
+
+                <form class="auth__form" method="POST" action="{{ url_for('auth.register') }}" id="registerForm">
+
+                    <div class="form-group">
+                        <label class="form-label" for="full_name">
+                            <i class="fas fa-id-card"></i> Полное имя
+                        </label>
+                        <input
+                            type="text"
+                            id="full_name"
+                            name="full_name"
+                            class="form-input"
+                            placeholder="Иванов Иван Иванович"
+                            value="{{ form_data.get('full_name', '') }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="username">
+                            <i class="fas fa-user"></i> Логин
+                        </label>
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            class="form-input"
+                            placeholder="Минимум 3 символа"
+                            value="{{ form_data.get('username', '') }}"
+                            required
+                            minlength="3"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="email">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            class="form-input"
+                            placeholder="example@mail.com"
+                            value="{{ form_data.get('email', '') }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password">
+                            <i class="fas fa-lock"></i> Пароль
+                        </label>
+                        <div class="form-input-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                class="form-input"
+                                placeholder="Минимум 6 символов"
+                                required
+                                minlength="6"
+                            >
+                            <button type="button" class="form-input-toggle" onclick="togglePassword('password')">
+                                <i class="fas fa-eye" id="password-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="password_confirm">
+                            <i class="fas fa-lock"></i> Подтверждение пароля
+                        </label>
+                        <div class="form-input-wrapper">
+                            <input
+                                type="password"
+                                id="password_confirm"
+                                name="password_confirm"
+                                class="form-input"
+                                placeholder="Повторите пароль"
+                                required
+                            >
+                            <button type="button" class="form-input-toggle" onclick="togglePassword('password_confirm')">
+                                <i class="fas fa-eye" id="password_confirm-icon"></i>
+                            </button>
+                        </div>
+                        <div class="form-hint" id="passwordMatch"></div>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--full">
+                        <i class="fas fa-user-plus"></i>
+                        Зарегистрироваться
+                    </button>
+
+                </form>
+
+                <div class="auth__footer">
+                    <p>Уже есть аккаунт?
+                        <a href="{{ url_for('auth.login') }}" class="auth__link">Войти</a>
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Проверка совпадения паролей в реальном времени
+    const password = document.getElementById('password');
+    const confirm = document.getElementById('password_confirm');
+    const hint = document.getElementById('passwordMatch');
+
+    function checkPasswords() {
+        if (confirm.value.length === 0) {
+            hint.textContent = '';
+            hint.className = 'form-hint';
+            return;
+        }
+        if (password.value === confirm.value) {
+            hint.textContent = '✓ Пароли совпадают';
+            hint.className = 'form-hint form-hint--success';
+        } else {
+            hint.textContent = '✗ Пароли не совпадают';
+            hint.className = 'form-hint form-hint--error';
+        }
+    }
+
+    password.addEventListener('input', checkPasswords);
+    confirm.addEventListener('input', checkPasswords);
+</script>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block title %}Результат теста — TestPlatform{% endblock %}
+{% block body_class %}page-result-detail{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="page__container">
+
+        <!-- Итог -->
+        <div class="result-hero {% if result.passed %}result-hero--passed{% else %}result-hero--failed{% endif %}">
+            <div class="result-hero__icon">
+                <i class="fas {% if result.passed %}fa-trophy{% else %}fa-redo{% endif %}"></i>
+            </div>
+            <div class="result-hero__info">
+                <h1 class="result-hero__title">
+                    {% if result.passed %}Тест сдан!{% else %}Тест не сдан{% endif %}
+                </h1>
+                <p class="result-hero__subtitle">{{ result.test.title }}</p>
+            </div>
+            <div class="result-hero__score">
+                <div class="result-hero__score-number">{{ result.score }}%</div>
+                <div class="result-hero__score-label">Итоговый результат</div>
+            </div>
+        </div>
+
+        <!-- Детали -->
+        <div class="result-details">
+            <div class="result-detail-card">
+                <i class="fas fa-star result-detail-card__icon"></i>
+                <div class="result-detail-card__value">{{ result.earned_points }}/{{ result.total_points }}</div>
+                <div class="result-detail-card__label">Баллы</div>
+            </div>
+            <div class="result-detail-card">
+                <i class="fas fa-clock result-detail-card__icon"></i>
+                <div class="result-detail-card__value">
+                    {% set m = result.time_spent // 60 %}
+                    {% set s = result.time_spent % 60 %}
+                    {{ '%02d:%02d'|format(m, s) }}
+                </div>
+                <div class="result-detail-card__label">Время</div>
+            </div>
+            <div class="result-detail-card">
+                <i class="fas fa-check result-detail-card__icon"></i>
+                <div class="result-detail-card__value">
+                    {{ result.answers|selectattr('is_correct')|list|length }}
+                </div>
+                <div class="result-detail-card__label">Правильных</div>
+            </div>
+            <div class="result-detail-card">
+                <i class="fas fa-times result-detail-card__icon"></i>
+                <div class="result-detail-card__value">
+                    {{ result.answers|rejectattr('is_correct')|list|length }}
+                </div>
+                <div class="result-detail-card__label">Неправильных</div>
+            </div>
+        </div>
+
+        <!-- Разбор вопросов -->
+        <div class="card">
+            <div class="card__header">
+                <h2 class="card__title"><i class="fas fa-list"></i> Разбор ответов</h2>
+            </div>
+            <div class="card__body">
+                {% for question in questions %}
+                {% set sa = student_answers.get(question.id) %}
+                <div class="review-question {% if sa and sa.is_correct %}review-question--correct{% else %}review-question--wrong{% endif %}">
+                    <div class="review-question__header">
+                        <span class="review-question__num">Вопрос {{ loop.index }}</span>
+                        {% if sa and sa.is_correct %}
+                            <span class="badge badge--success"><i class="fas fa-check"></i> Верно</span>
+                        {% else %}
+                            <span class="badge badge--danger"><i class="fas fa-times"></i> Неверно</span>
+                        {% endif %}
+                    </div>
+                    <p class="review-question__text">{{ question.text }}</p>
+                    <div class="review-answers">
+                        {% for answer in question.answers %}
+                        <div class="review-answer
+                            {% if answer.is_correct %}review-answer--correct{% endif %}
+                            {% if sa and sa.answer_id == answer.id and not answer.is_correct %}review-answer--wrong{% endif %}">
+                            <i class="fas {% if answer.is_correct %}fa-check-circle{% elif sa and sa.answer_id == answer.id %}fa-times-circle{% else %}fa-circle{% endif %}"></i>
+                            {{ answer.text }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Кнопки -->
+        <div class="result-actions">
+            <a href="{{ url_for('tests.test_list') }}" class="btn btn--outline btn--lg">
+                <i class="fas fa-list"></i> К списку тестов
+            </a>
+            <a href="{{ url_for('tests.start_test', test_id=result.test_id) }}"
+               class="btn btn--primary btn--lg"
+               onclick="return confirm('Пройти тест заново?')">
+                <i class="fas fa-redo"></i> Пройти снова
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

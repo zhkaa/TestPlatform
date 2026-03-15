@@ -1,0 +1,195 @@
+/* ================================================
+   FOOTER.CSS — Чёрный минималистичный футер
+   ================================================ */
+
+.footer {
+    background: #0a0a0a;
+    color: rgba(255,255,255,.75);
+    margin-top: auto;
+}
+
+/* ---------- Основная часть ---------- */
+.footer__main {
+    padding: 72px 0 56px;
+}
+
+.footer__container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 56px;
+    align-items: flex-start;
+}
+
+/* ---------- Бренд ---------- */
+.footer__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.footer__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 20px;
+    letter-spacing: -.02em;
+    text-align: left;
+}
+
+.footer__logo i { color: var(--primary); font-size: 1.5rem; }
+.footer__logo span { color: white; }
+
+.footer__contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 24px;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.footer__contact-list p {
+    font-size: .9rem;
+    color: rgba(255,255,255,.5);
+    line-height: 1.5;
+}
+
+.footer__socials {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-start;
+}
+
+.footer__social {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,.5);
+    font-size: .9rem;
+    text-decoration: none;
+    transition: all .2s ease;
+}
+
+.footer__social:hover {
+    border-color: rgba(255,255,255,.5);
+    color: white;
+    background: rgba(255,255,255,.05);
+}
+
+/* ---------- Колонки ---------- */
+.footer__col-title {
+    font-size: .95rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 18px;
+    letter-spacing: -.01em;
+    text-align: left;
+}
+
+.footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.footer__links li a {
+    font-size: .875rem;
+    color: rgba(255,255,255,.45);
+    text-decoration: none;
+    transition: color .15s ease;
+    line-height: 1.4;
+    text-align: left;
+}
+
+.footer__links li a:hover {
+    color: white;
+}
+
+/* ---------- Разделитель ---------- */
+.footer__divider {
+    height: 1px;
+    background: rgba(255,255,255,.08);
+    margin: 0 40px;
+}
+
+/* ---------- Нижняя часть ---------- */
+.footer__bottom {
+    padding: 24px 0;
+}
+
+.footer__container--bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    grid-template-columns: none;
+    gap: 16px;
+}
+
+.footer__copy {
+    font-size: .82rem;
+    color: rgba(255,255,255,.3);
+}
+
+.footer__tagline {
+    font-size: .82rem;
+    color: rgba(255,255,255,.2);
+    font-style: italic;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 1024px) {
+    .footer__container {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+    .footer__brand {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 24px;
+        align-items: start;
+    }
+    .footer__contact-list { margin-bottom: 0; }
+    .footer__socials { align-self: end; }
+}
+
+@media (max-width: 640px) {
+    .footer__main { padding: 48px 0 36px; }
+
+    .footer__container {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        padding: 0 20px;
+    }
+
+    .footer__brand {
+        grid-column: 1 / -1;
+        display: block;
+    }
+
+    .footer__divider { margin: 0 20px; }
+
+    .footer__container--bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 6px;
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 400px) {
+    .footer__container { grid-template-columns: 1fr; }
+}

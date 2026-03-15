@@ -1,0 +1,116 @@
+/* ================================================
+   TEST_LIST.CSS — Стили страницы списка тестов
+   ================================================ */
+
+/* ---------- Фильтры ---------- */
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border-radius: 99px;
+    border: 2px solid var(--border);
+    background: var(--bg-white);
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition);
+    text-decoration: none;
+}
+
+.filter-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.filter-btn--active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+/* ---------- Сетка тестов ---------- */
+.tests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* ---------- Карточка теста ---------- */
+.test-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all var(--transition);
+    box-shadow: var(--shadow-sm);
+}
+
+.test-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary);
+}
+
+.test-card__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.test-card__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+.test-card__desc {
+    font-size: .875rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    flex: 1;
+}
+
+.test-card__meta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: .8rem;
+    color: var(--text-muted);
+}
+
+.test-card__meta span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.test-card__meta i { color: var(--primary); }
+
+.test-card__last {
+    font-size: .82rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.test-card__last strong { color: var(--text-primary); }
+
+.test-card__footer { margin-top: auto; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 640px) {
+    .tests-grid { grid-template-columns: 1fr; }
+}

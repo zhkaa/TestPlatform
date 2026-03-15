@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Тесты — TestPlatform{% endblock %}
+{% block body_class %}page-test-list{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="page__container">
+
+        <div class="page__header">
+            <div>
+                <h1 class="page__title">Доступные тесты</h1>
+                <p class="page__subtitle">Выберите тест для прохождения</p>
+            </div>
+        </div>
+
+        <!-- Фильтр по предметам -->
+        <div class="filters">
+            <a href="{{ url_for('tests.test_list') }}"
+               class="filter-btn {% if not selected_subject %}filter-btn--active{% endif %}">
+                Все предметы
+            </a>
+            {% for subject in subjects %}
+            <a href="{{ url_for('tests.test_list', subject=subject.id) }}"
+               class="filter-btn {% if selected_subject == subject.id %}filter-btn--active{% endif %}">
+                {{ subject.name }}
+            </a>
+            {% endfor %}
+        </div>
+
+        <!-- Список тестов -->
+        {% if tests_data %}
+        <div class="tests-grid">
+            {% for item in tests_data %}
+            <div class="test-card">
+                <div class="test-card__header">
+                    <span class="badge badge--blue">{{ item.test.subject.name }}</span>
+                    {% if item.last_result %}
+                        {% if item.last_result.passed %}
+                            <span class="badge badge--success">Сдано</span>
+                        {% else %}
+                            <span class="badge badge--danger">Не сдано</span>
+                        {% endif %}
+                    {% endif %}
+                </div>
+                <h3 class="test-card__title">{{ item.test.title }}</h3>
+                {% if item.test.description %}
+                <p class="test-card__desc">{{ item.test.description }}</p>
+                {% endif %}
+                <div class="test-card__meta">
+                    <span><i class="fas fa-question-circle"></i> {{ item.test.get_question_count() }} вопросов</span>
+                    <span><i class="fas fa-clock"></i> {{ item.test.time_limit }} мин.</span>
+                    <span><i class="fas fa-star"></i> Мин. {{ item.test.passing_score }}%</span>
+                </div>
+                {% if item.last_result %}
+                <div class="test-card__last">
+                    <span class="text-muted">Последний результат:</span>
+                    <strong>{{ item.last_result.score }}%</strong>
+                    <span class="text-muted">({{ item.attempts }} попыток)</span>
+                </div>
+                {% endif %}
+                <div class="test-card__footer">
+                    <a href="{{ url_for('tests.start_test', test_id=item.test.id) }}"
+                       class="btn btn--primary btn--full"
+                       onclick="return confirm('Начать тест: {{ item.test.title }}?')">
+                        <i class="fas fa-play"></i>
+                        {% if item.attempts > 0 %}Пройти снова{% else %}Начать тест{% endif %}
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-search empty-state__icon"></i>
+            <p class="empty-state__text">Тестов не найдено</p>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

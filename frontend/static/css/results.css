@@ -1,0 +1,198 @@
+/* ================================================
+   RESULTS.CSS — Стили страниц результатов
+   ================================================ */
+
+/* ---------- Hero результата ---------- */
+.result-hero {
+    border-radius: var(--radius-xl);
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.result-hero--passed {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    border: 1px solid #6ee7b7;
+}
+
+.result-hero--failed {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    border: 1px solid #fca5a5;
+}
+
+.result-hero__icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+}
+
+.result-hero--passed .result-hero__icon { background: var(--success); color: white; }
+.result-hero--failed .result-hero__icon { background: var(--danger);  color: white; }
+
+.result-hero__info { flex: 1; }
+
+.result-hero__title {
+    font-size: 1.6rem;
+    margin-bottom: 4px;
+}
+
+.result-hero--passed .result-hero__title { color: #065f46; }
+.result-hero--failed .result-hero__title { color: #7f1d1d; }
+
+.result-hero__subtitle { color: var(--text-secondary); font-size: .95rem; }
+
+.result-hero__score {
+    text-align: center;
+    background: rgba(255,255,255,.6);
+    border-radius: var(--radius-lg);
+    padding: 16px 24px;
+    backdrop-filter: blur(4px);
+}
+
+.result-hero__score-number {
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.result-hero__score-label {
+    font-size: .8rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+}
+
+/* ---------- Детали результата ---------- */
+.result-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.result-detail-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+}
+
+.result-detail-card__icon {
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: block;
+}
+
+.result-detail-card__value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.result-detail-card__label {
+    font-size: .8rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+}
+
+/* ---------- Разбор вопросов ---------- */
+.review-question {
+    padding: 20px 24px;
+    border-radius: var(--radius-lg);
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+}
+
+.review-question--correct {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.review-question--wrong {
+    background: #fff7f7;
+    border-color: #fecaca;
+}
+
+.review-question__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+}
+
+.review-question__num {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.review-question__text {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 14px;
+    line-height: 1.6;
+}
+
+.review-answers { display: flex; flex-direction: column; gap: 8px; }
+
+.review-answer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    font-size: .9rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+}
+
+.review-answer--correct {
+    background: var(--success-light);
+    border-color: #6ee7b7;
+    color: #065f46;
+    font-weight: 600;
+}
+
+.review-answer--wrong {
+    background: var(--danger-light);
+    border-color: #fca5a5;
+    color: #7f1d1d;
+}
+
+.review-answer i { font-size: .9rem; flex-shrink: 0; }
+
+/* ---------- Кнопки результата ---------- */
+.result-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 8px 0 24px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 768px) {
+    .result-details { grid-template-columns: repeat(2, 1fr); }
+    .result-hero { padding: 24px 20px; }
+    .result-hero__score { width: 100%; }
+}
+
+@media (max-width: 480px) {
+    .result-details { grid-template-columns: repeat(2, 1fr); }
+    .result-actions { flex-direction: column; }
+    .result-actions .btn { width: 100%; justify-content: center; }
+}

@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+
+{% block title %}TestPlatform — Онлайн тестирование{% endblock %}
+{% block body_class %}page-index{% endblock %}
+
+{% block content %}
+
+<!-- Hero секция -->
+<section class="hero">
+    <div class="hero__container">
+        <div class="hero__content">
+            <div class="hero__badge">
+                <i class="fas fa-star"></i>
+                Образовательная платформа
+            </div>
+            <h1 class="hero__title">
+                Проверяй знания<br>
+                <span class="hero__title-accent">онлайн и удобно</span>
+            </h1>
+            <p class="hero__subtitle">
+                Современная платформа для проведения тестирований.
+                Создавайте тесты, отслеживайте прогресс студентов и анализируйте результаты.
+            </p>
+            <div class="hero__actions">
+                <a href="{{ url_for('auth.register') }}" class="btn btn--primary btn--lg">
+                    <i class="fas fa-rocket"></i>
+                    Начать бесплатно
+                </a>
+                <a href="{{ url_for('auth.login') }}" class="btn btn--outline btn--lg">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Войти
+                </a>
+            </div>
+        </div>
+        <div class="hero__image">
+            <div class="hero__card">
+                <div class="hero__card-header">
+                    <i class="fas fa-clipboard-list"></i>
+                    <span>Тест по математике</span>
+                </div>
+                <div class="hero__card-progress">
+                    <span>Вопрос 3 из 10</span>
+                    <div class="hero__progress-bar">
+                        <div class="hero__progress-fill" style="width: 30%"></div>
+                    </div>
+                </div>
+                <div class="hero__card-question">
+                    Чему равно значение выражения 2² + 3²?
+                </div>
+                <div class="hero__card-options">
+                    <div class="hero__option">A) 10</div>
+                    <div class="hero__option hero__option--selected">B) 13</div>
+                    <div class="hero__option">C) 12</div>
+                    <div class="hero__option">D) 15</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Статистика -->
+<section class="stats">
+    <div class="stats__container">
+        <div class="stats__item">
+            <div class="stats__number">500+</div>
+            <div class="stats__label">Студентов</div>
+        </div>
+        <div class="stats__item">
+            <div class="stats__number">100+</div>
+            <div class="stats__label">Тестов</div>
+        </div>
+        <div class="stats__item">
+            <div class="stats__number">10+</div>
+            <div class="stats__label">Предметов</div>
+        </div>
+        <div class="stats__item">
+            <div class="stats__number">99%</div>
+            <div class="stats__label">Довольны</div>
+        </div>
+    </div>
+</section>
+
+<!-- Возможности -->
+<section class="features">
+    <div class="features__container">
+        <div class="features__header">
+            <h2 class="features__title">Всё что нужно для тестирования</h2>
+            <p class="features__subtitle">Простой и удобный инструмент для преподавателей и студентов</p>
+        </div>
+        <div class="features__grid">
+            <div class="feature-card">
+                <div class="feature-card__icon feature-card__icon--blue">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h3 class="feature-card__title">Создание тестов</h3>
+                <p class="feature-card__text">
+                    Легко создавайте тесты с вопросами разных типов.
+                    Одиночный и множественный выбор ответов.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-card__icon feature-card__icon--green">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3 class="feature-card__title">Таймер</h3>
+                <p class="feature-card__text">
+                    Устанавливайте ограничение по времени для каждого теста.
+                    Студенты видят оставшееся время в реальном времени.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-card__icon feature-card__icon--purple">
+                    <i class="fas fa-chart-pie"></i>
+                </div>
+                <h3 class="feature-card__title">Аналитика</h3>
+                <p class="feature-card__text">
+                    Подробная статистика по каждому студенту и тесту.
+                    Отслеживайте прогресс и выявляйте слабые места.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-card__icon feature-card__icon--orange">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="feature-card__title">Безопасность</h3>
+                <p class="feature-card__text">
+                    Надёжная аутентификация пользователей.
+                    Разграничение прав доступа для студентов и преподавателей.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-card__icon feature-card__icon--red">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 class="feature-card__title">Адаптивность</h3>
+                <p class="feature-card__text">
+                    Платформа отлично работает на любых устройствах —
+                    компьютерах, планшетах и смартфонах.
+                </p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-card__icon feature-card__icon--teal">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h3 class="feature-card__title">Результаты</h3>
+                <p class="feature-card__text">
+                    Мгновенный результат после прохождения теста.
+                    Детальный разбор правильных и неправильных ответов.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Призыв к действию -->
+<section class="cta">
+    <div class="cta__container">
+        <h2 class="cta__title">Готовы начать?</h2>
+        <p class="cta__subtitle">Зарегистрируйтесь бесплатно и начните тестирование уже сегодня</p>
+        <a href="{{ url_for('auth.register') }}" class="btn btn--white btn--lg">
+            <i class="fas fa-user-plus"></i>
+            Зарегистрироваться
+        </a>
+    </div>
+</section>
+
+{% endblock %}

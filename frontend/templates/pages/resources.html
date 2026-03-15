@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+{% block title %}Ресурсы — TestPlatform{% endblock %}
+{% block body_class %}page-resources{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero__container">
+        <div class="page-hero__badge"><i class="fas fa-book-open"></i> Учебные материалы</div>
+        <h1 class="page-hero__title">Ресурсы для<br><span>обучения</span></h1>
+        <p class="page-hero__subtitle">Полезные материалы, руководства и документация для студентов и преподавателей</p>
+    </div>
+</section>
+
+<section class="resources-section">
+    <div class="about-container">
+
+        <!-- Для студентов -->
+        <div class="resources-group">
+            <div class="resources-group__header">
+                <div class="resources-group__icon" style="background:#eef2ff;color:#4f46e5">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <h2>Для студентов</h2>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-card__icon"><i class="fas fa-play-circle"></i></div>
+                    <div class="resource-card__info">
+                        <h4>Как начать работу</h4>
+                        <p>Пошаговое руководство по регистрации и прохождению первого теста</p>
+                        <span class="resource-card__tag">Руководство</span>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-card__icon"><i class="fas fa-clock"></i></div>
+                    <div class="resource-card__info">
+                        <h4>Управление временем</h4>
+                        <p>Советы по эффективному прохождению тестов с ограничением времени</p>
+                        <span class="resource-card__tag">Советы</span>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-card__icon"><i class="fas fa-chart-bar"></i></div>
+                    <div class="resource-card__info">
+                        <h4>Анализ результатов</h4>
+                        <p>Как читать статистику и работать над ошибками после теста</p>
+                        <span class="resource-card__tag">Аналитика</span>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-card__icon"><i class="fas fa-mobile-alt"></i></div>
+                    <div class="resource-card__info">
+                        <h4>Мобильное использование</h4>
+                        <p>Платформа полностью адаптирована для смартфонов и планшетов</p>
+                        <span class="resource-card__tag">Устройства</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Для преподавателей -->
+        <div class="resources-group">
+            <div class="resources-group__header">
+                <div class="resources-group__icon" style="background:#d1fae5;color:#059669">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h2>Для преподавателей</h2>
+            </div>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-card__icon"><i class="fas fa-plus-circle"></i></div>
+                    <div class="resource-card__info">
+                        <h4>Создание теста</h4>
+                        <p>Как создавать тесты с вопросами разных типов и правильно их настраивать</p>
+                        <span class="resource-card__tag">Создание</span>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-card__icon"><i class="fas fa-users"></i></div>
+                    <div class="resource-card__info">
+                        <h4>Управление студентами</h4>
+                        <p>Просмотр результатов студентов и анализ их успеваемости</p>
+                        <span class="resource-card__tag">Управление</span>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-card__icon"><i class="fas fa-sliders-h"></i></div>
+                    <div class="resource-card__info">
+                        <h4>Настройка параметров</h4>
+                        <p>Время, проходной балл, активация и деактивация тестов</p>
+                        <span class="resource-card__tag">Настройки</span>
+                    </div>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-card__icon"><i class="fas fa-file-export"></i></div>
+                    <div class="resource-card__info">
+                        <h4>Экспорт результатов</h4>
+                        <p>Возможности просмотра и анализа сводных данных по группе</p>
+                        <span class="resource-card__tag">Отчёты</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="resources-group">
+            <div class="resources-group__header">
+                <div class="resources-group__icon" style="background:#fef3c7;color:#d97706">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <h2>Часто задаваемые вопросы</h2>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-item__question" onclick="toggleFaq(this)">
+                        Можно ли пройти тест несколько раз?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-item__answer">
+                        Да, студент может проходить один и тот же тест неограниченное количество раз. Все результаты сохраняются в истории.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-item__question" onclick="toggleFaq(this)">
+                        Что происходит когда заканчивается время?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-item__answer">
+                        Тест автоматически завершается и отправляются все отвеченные к этому моменту ответы.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-item__question" onclick="toggleFaq(this)">
+                        Как стать преподавателем на платформе?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-item__answer">
+                        Аккаунт преподавателя создаётся администратором платформы. Обратитесь к администратору вашего учебного заведения.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-item__question" onclick="toggleFaq(this)">
+                        Видны ли правильные ответы после теста?
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="faq-item__answer">
+                        Да, после завершения теста студент видит полный разбор: какие ответы были верными, а какие — нет.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('faq-item--open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('faq-item--open'));
+    if (!isOpen) item.classList.add('faq-item--open');
+}
+</script>
+{% endblock %}

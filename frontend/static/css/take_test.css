@@ -1,0 +1,281 @@
+/* ================================================
+   TAKE_TEST.CSS — Стили страницы прохождения теста
+   ================================================ */
+
+.page-take-test { background: var(--bg); }
+
+/* ---------- Шапка теста ---------- */
+.test-header {
+    position: sticky;
+    top: var(--navbar-h);
+    z-index: 50;
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.test-header__container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.test-header__info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.test-header__title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.test-header__timer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 8px 16px;
+    border-radius: 99px;
+    border: 2px solid #c7d2fe;
+    transition: all var(--transition);
+}
+
+.test-header__timer--warning {
+    color: var(--danger);
+    background: var(--danger-light);
+    border-color: #fca5a5;
+    animation: pulse 1s ease infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: .7; }
+}
+
+/* Прогресс бар */
+.test-progress {
+    height: 4px;
+    background: var(--border);
+    overflow: hidden;
+}
+
+.test-progress__bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #ff8040);
+    transition: width .5s ease;
+    border-radius: 0 99px 99px 0;
+}
+
+/* ---------- Тело теста ---------- */
+.test-body { padding: 32px 0 64px; }
+
+.test-body__container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ---------- Карточка вопроса ---------- */
+.question-card {
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    animation: fadeIn .3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.question-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.question-card__number {
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--bg);
+    padding: 4px 12px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+}
+
+.question-card__points {
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--warning);
+    background: var(--warning-light);
+    padding: 4px 12px;
+    border-radius: 99px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.question-card__text {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+/* ---------- Варианты ответов ---------- */
+.question-card__answers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.answer-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: all var(--transition);
+    background: var(--bg);
+}
+
+.answer-option:hover {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.answer-option__input { display: none; }
+
+.answer-option__mark {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border-dark);
+    flex-shrink: 0;
+    transition: all var(--transition);
+    position: relative;
+}
+
+/* Для checkbox */
+.answer-option input[type="checkbox"] ~ .answer-option__mark {
+    border-radius: 4px;
+}
+
+.answer-option input:checked ~ .answer-option__mark {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.answer-option input:checked ~ .answer-option__mark::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 6px;
+    height: 10px;
+    border: 2px solid white;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg);
+}
+
+/* Radio mark */
+.answer-option input[type="radio"]:checked ~ .answer-option__mark::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    border: none;
+}
+
+.answer-option__text {
+    font-size: .95rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.answer-option:has(input:checked) {
+    border-color: var(--primary);
+    background: var(--primary-light);
+}
+
+.answer-option:has(input:checked) .answer-option__text {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* ---------- Навигация ---------- */
+.test-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.test-nav__dots {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex: 1;
+}
+
+.test-nav__dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: var(--bg-white);
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.test-nav__dot:hover { border-color: var(--primary); color: var(--primary); }
+.test-nav__dot--active { background: var(--primary); border-color: var(--primary); color: white; }
+.test-nav__dot--answered { border-color: var(--success); color: var(--success); }
+.test-nav__dot--answered.test-nav__dot--active { background: var(--success); color: white; }
+
+.test-submit { text-align: center; padding-top: 8px; }
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 600px) {
+    .question-card { padding: 20px 16px; }
+    .test-nav { gap: 8px; }
+    .test-nav__dots { order: 3; width: 100%; }
+    .test-header__title { font-size: .9rem; }
+}

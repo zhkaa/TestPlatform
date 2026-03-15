@@ -1,0 +1,148 @@
+/* ================================================
+   LOGIN.CSS — Стили страницы входа
+   ================================================ */
+
+.page-auth body,
+.page-auth {
+    background: linear-gradient(135deg, #fff4f0 0%, #fff8f5 100%);
+    min-height: 100vh;
+}
+
+.auth {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.auth__container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 960px;
+    width: 100%;
+    background: var(--bg-white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+/* Левая панель */
+.auth__left {
+    background: linear-gradient(160deg, #0e0e0e 0%, #1a1a1a 100%);
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+}
+
+.auth__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    color: white;
+}
+
+.auth__brand i { font-size: 1.6rem; }
+
+.auth__left-title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: white;
+}
+
+.auth__left-text {
+    color: rgba(255,255,255,.8);
+    font-size: .95rem;
+    line-height: 1.7;
+    margin-bottom: 36px;
+}
+
+.auth__features { display: flex; flex-direction: column; gap: 14px; }
+
+.auth__feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255,255,255,.9);
+    font-size: .9rem;
+}
+
+.auth__feature i { color: #a5f3c0; font-size: 1rem; flex-shrink: 0; }
+
+/* Правая панель */
+.auth__right {
+    padding: 48px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.auth__form-container { width: 100%; max-width: 380px; }
+
+.auth__title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.auth__subtitle {
+    color: var(--text-muted);
+    font-size: .9rem;
+    margin-bottom: 32px;
+}
+
+.auth__form { display: flex; flex-direction: column; }
+
+.auth__footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: .9rem;
+    color: var(--text-muted);
+}
+
+.auth__link {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.auth__link:hover { color: var(--primary-dark); }
+
+.auth__demo {
+    margin-top: 20px;
+    padding: 14px;
+    background: var(--bg);
+    border-radius: var(--radius);
+    font-size: .82rem;
+    color: var(--text-muted);
+    text-align: center;
+    border: 1px dashed var(--border-dark);
+}
+
+.auth__demo p { line-height: 1.8; }
+.auth__demo code {
+    background: var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: var(--text-primary);
+}
+
+/* ---------- Адаптив ---------- */
+@media (max-width: 768px) {
+    .auth { padding: 16px; align-items: flex-start; padding-top: 32px; }
+    .auth__container { grid-template-columns: 1fr; }
+    .auth__left { display: none; }
+    .auth__right { padding: 40px 28px; }
+}
+
+@media (max-width: 480px) {
+    .auth__right { padding: 32px 20px; }
+}

@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ test.title }} — TestPlatform{% endblock %}
+{% block body_class %}page-take-test{% endblock %}
+
+{% block content %}
+<div class="test-page">
+
+    <!-- Шапка теста -->
+    <div class="test-header">
+        <div class="test-header__container">
+            <div class="test-header__info">
+                <h1 class="test-header__title">{{ test.title }}</h1>
+                <span class="badge badge--blue">{{ test.subject.name }}</span>
+            </div>
+            <div class="test-header__timer" id="timerBlock">
+                <i class="fas fa-clock"></i>
+                <span id="timerDisplay">{{ test.time_limit }}:00</span>
+            </div>
+        </div>
+        <!-- Прогресс бар -->
+        <div class="test-progress">
+            <div class="test-progress__bar" id="progressBar" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <!-- Форма теста -->
+    <div class="test-body">
+        <div class="test-body__container">
+            <form method="POST" id="testForm" action="{{ url_for('tests.take_test', result_id=result.id) }}">
+
+                {% for question in questions %}
+                <div class="question-card" id="question-{{ loop.index }}"
+                     {% if not loop.first %}style="display:none"{% endif %}>
+
+                    <div class="question-card__header">
+                        <span class="question-card__number">
+                            Вопрос {{ loop.index }} из {{ questions|length }}
+                        </span>
+                        <span class="question-card__points">
+                            <i class="fas fa-star"></i> {{ question.points }} балл(ов)
+                        </span>
+                    </div>
+
+                    <p class="question-card__text">{{ question.text }}</p>
+
+                    <div class="question-card__answers">
+                        {% for answer in question.answers %}
+                        <label class="answer-option">
+                            {% if question.question_type == 'single' %}
+                            <input type="radio"
+                                   name="question_{{ question.id }}"
+                                   value="{{ answer.id }}"
+                                   class="answer-option__input">
+                            {% else %}
+                            <input type="checkbox"
+                                   name="question_{{ question.id }}"
+                                   value="{{ answer.id }}"
+                                   class="answer-option__input">
+                            {% endif %}
+                            <span class="answer-option__mark"></span>
+                            <span class="answer-option__text">{{ answer.text }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+
+                </div>
+                {% endfor %}
+
+                <!-- Навигация по вопросам -->
+                <div class="test-nav">
+                    <button type="button" class="btn btn--outline" id="prevBtn" onclick="changeQuestion(-1)" disabled>
+                        <i class="fas fa-arrow-left"></i> Назад
+                    </button>
+                    <div class="test-nav__dots" id="navDots">
+                        {% for question in questions %}
+                        <button type="button"
+                                class="test-nav__dot {% if loop.first %}test-nav__dot--active{% endif %}"
+                                onclick="goToQuestion({{ loop.index }})">
+                            {{ loop.index }}
+                        </button>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn--primary" id="nextBtn" onclick="changeQuestion(1)">
+                        Далее <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Кнопка завершения -->
+                <div class="test-submit">
+                    <button type="submit" class="btn btn--success btn--lg" id="submitBtn" style="display:none">
+                        <i class="fas fa-check"></i> Завершить тест
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    const TOTAL_QUESTIONS = {{ questions|length }};
+    const TIME_LIMIT = {{ test.time_limit }} * 60; // в секундах
+    let currentQuestion = 1;
+    let timeLeft = TIME_LIMIT;
+
+    // Таймер
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerBlock = document.getElementById('timerBlock');
+
+    const timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        timerDisplay.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+        // Предупреждение когда осталось мало времени
+        if (timeLeft <= 60) {
+            timerBlock.classList.add('test-header__timer--warning');
+        }
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            document.getElementById('testForm').submit();
+        }
+    }, 1000);
+
+    // Навигация по вопросам
+    function changeQuestion(direction) {
+        const next = currentQuestion + direction;
+        if (next >= 1 && next <= TOTAL_QUESTIONS) {
+            goToQuestion(next);
+        }
+    }
+
+    function goToQuestion(num) {
+        document.getElementById(`question-${currentQuestion}`).style.display = 'none';
+        document.getElementById(`question-${num}`).style.display = 'block';
+
+        // Обновляем точки навигации
+        document.querySelectorAll('.test-nav__dot').forEach((dot, i) => {
+            dot.classList.toggle('test-nav__dot--active', i + 1 === num);
+        });
+
+        currentQuestion = num;
+
+        // Обновляем кнопки
+        document.getElementById('prevBtn').disabled = currentQuestion === 1;
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+
+        if (currentQuestion === TOTAL_QUESTIONS) {
+            nextBtn.style.display = 'none';
+            submitBtn.style.display = 'inline-flex';
+        } else {
+            nextBtn.style.display = 'inline-flex';
+            submitBtn.style.display = 'none';
+        }
+
+        // Обновляем прогресс бар
+        const progress = (currentQuestion / TOTAL_QUESTIONS) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+    }
+
+    // Отмечаем отвеченные вопросы в навигации
+    document.querySelectorAll('.answer-option__input').forEach(input => {
+        input.addEventListener('change', () => {
+            const name = input.name;
+            const questionNum = document.querySelector(`[name="${name}"]`)
+                .closest('.question-card').id.split('-')[1];
+            const dot = document.querySelectorAll('.test-nav__dot')[questionNum - 1];
+            dot.classList.add('test-nav__dot--answered');
+        });
+    });
+
+    // Подтверждение перед отправкой
+    document.getElementById('testForm').addEventListener('submit', (e) => {
+        if (!confirm('Вы уверены что хотите завершить тест?')) {
+            e.preventDefault();
+        } else {
+            clearInterval(timerInterval);
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Платформа тестирования{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+
+    {% if current_user.is_authenticated %}
+    <nav class="navbar">
+        <div class="navbar__container">
+
+            <a href="{{ url_for('auth.index') }}" class="navbar__logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>TestPlatform</span>
+            </a>
+
+            <button class="navbar__burger" id="navBurger" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="navbar__menu" id="navMenu">
+                {% if current_user.is_admin() %}
+                    <a href="{{ url_for('admin.dashboard') }}" class="navbar__link {% if request.endpoint and 'admin' in request.endpoint %}navbar__link--active{% endif %}">
+                        <i class="fas fa-tachometer-alt"></i> Панель
+                    </a>
+                    <a href="{{ url_for('admin.create_test') }}" class="navbar__link">
+                        <i class="fas fa-plus-circle"></i> Создать тест
+                    </a>
+                    <a href="{{ url_for('admin.students') }}" class="navbar__link">
+                        <i class="fas fa-users"></i> Студенты
+                    </a>
+                    <a href="{{ url_for('admin.teachers') }}" class="navbar__link">
+                        <i class="fas fa-chalkboard-teacher"></i> Преподаватели
+                    </a>
+                    <a href="{{ url_for('admin.subjects') }}" class="navbar__link">
+                        <i class="fas fa-book"></i> Предметы
+                    </a>
+                {% elif current_user.can_manage_tests() %}
+                    <a href="{{ url_for('teacher.dashboard') }}" class="navbar__link {% if request.endpoint and 'teacher' in request.endpoint %}navbar__link--active{% endif %}">
+                        <i class="fas fa-tachometer-alt"></i> Панель
+                    </a>
+                    <a href="{{ url_for('teacher.create_test') }}" class="navbar__link">
+                        <i class="fas fa-plus-circle"></i> Создать тест
+                    </a>
+                    <a href="{{ url_for('teacher.my_students') }}" class="navbar__link">
+                        <i class="fas fa-users"></i> Мои студенты
+                    </a>
+                {% else %}
+                    <a href="{{ url_for('tests.dashboard') }}" class="navbar__link {% if request.endpoint == 'tests.dashboard' %}navbar__link--active{% endif %}">
+                        <i class="fas fa-home"></i> Главная
+                    </a>
+                    <a href="{{ url_for('tests.test_list') }}" class="navbar__link {% if request.endpoint == 'tests.test_list' %}navbar__link--active{% endif %}">
+                        <i class="fas fa-list-alt"></i> Тесты
+                    </a>
+                    <a href="{{ url_for('tests.results') }}" class="navbar__link {% if request.endpoint == 'tests.results' %}navbar__link--active{% endif %}">
+                        <i class="fas fa-chart-bar"></i> Результаты
+                    </a>
+                {% endif %}
+            </div>
+
+            <div class="navbar__actions">
+                <div class="navbar__profile">
+                    <div class="navbar__profile-btn" id="profileBtn">
+                        <div class="navbar__avatar">{{ current_user.full_name[0].upper() }}</div>
+                        <span class="navbar__username">{{ current_user.full_name }}</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="navbar__dropdown" id="profileDropdown">
+                        <div class="navbar__dropdown-header">
+                            <strong>{{ current_user.full_name }}</strong>
+                            <span>
+                                {% if current_user.is_admin() %}Администратор
+                                {% elif current_user.can_manage_tests() %}Преподаватель
+                                {% else %}Студент{% endif %}
+                            </span>
+                        </div>
+                        <a href="{{ url_for('auth.logout') }}" class="navbar__dropdown-item navbar__dropdown-item--danger">
+                            <i class="fas fa-sign-out-alt"></i> Выйти
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    {% else %}
+    <!-- Навбар для незалогиненных — кнопки внутри бургера на мобильных -->
+    <nav class="navbar">
+        <div class="navbar__container">
+
+            <a href="{{ url_for('auth.index') }}" class="navbar__logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>TestPlatform</span>
+            </a>
+
+            <button class="navbar__burger" id="navBurger" aria-label="Меню">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div class="navbar__menu" id="navMenu">
+                <a href="{{ url_for('auth.about') }}"     class="navbar__link {% if request.endpoint == 'auth.about' %}navbar__link--active{% endif %}">О нас</a>
+                <a href="{{ url_for('auth.resources') }}" class="navbar__link {% if request.endpoint == 'auth.resources' %}navbar__link--active{% endif %}">Ресурсы</a>
+                <a href="{{ url_for('auth.links') }}"     class="navbar__link {% if request.endpoint == 'auth.links' %}navbar__link--active{% endif %}">Ссылки</a>
+                <a href="{{ url_for('auth.contacts') }}"  class="navbar__link {% if request.endpoint == 'auth.contacts' %}navbar__link--active{% endif %}">Контакты</a>
+
+                <!-- Кнопки входа — видны только в мобильном меню -->
+                <div class="navbar__menu-btns">
+                    <a href="{{ url_for('auth.login') }}"    class="btn btn--outline btn--sm">Войти</a>
+                    <a href="{{ url_for('auth.register') }}" class="btn btn--primary btn--sm">Регистрация</a>
+                </div>
+            </div>
+
+            <!-- Кнопки входа — видны только на десктопе -->
+            <div class="navbar__actions navbar__actions--desktop">
+                <a href="{{ url_for('auth.login') }}"    class="btn btn--outline btn--sm">Войти</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn--primary btn--sm">Регистрация</a>
+            </div>
+
+        </div>
+    </nav>
+    {% endif %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="flash-container">
+            {% for category, message in messages %}
+            <div class="flash flash--{{ category }}" role="alert">
+                <i class="fas {% if category == 'success' %}fa-check-circle{% elif category == 'error' %}fa-exclamation-circle{% elif category == 'warning' %}fa-exclamation-triangle{% else %}fa-info-circle{% endif %}"></i>
+                <span>{{ message }}</span>
+                <button class="flash__close" onclick="this.parentElement.remove()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ФУТЕР — чёрный стиль -->
+    <footer class="footer">
+        <div class="footer__main">
+            <div class="footer__container">
+
+                <!-- Колонка 1: бренд + контакты -->
+                <div class="footer__brand">
+                    <a href="{{ url_for('auth.index') }}" class="footer__logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>TestPlatform</span>
+                    </a>
+                    <div class="footer__contact-list">
+                        <p>+7 (727) 123-45-67</p>
+                        <p>info@testplatform.kz</p>
+                        <p>г. Алматы, ул. Примерная, 1</p>
+                    </div>
+                    <div class="footer__socials">
+                        <a href="#" class="footer__social" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="footer__social" aria-label="VK"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="footer__social" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+
+                <!-- Колонка 2: платформа -->
+                <div class="footer__col">
+                    <h4 class="footer__col-title">Платформа</h4>
+                    <ul class="footer__links">
+                        <li><a href="{{ url_for('auth.about') }}">О нас</a></li>
+                        <li><a href="{{ url_for('auth.resources') }}">Ресурсы</a></li>
+                        <li><a href="{{ url_for('auth.links') }}">Полезные ссылки</a></li>
+                        <li><a href="{{ url_for('auth.contacts') }}">Контакты</a></li>
+                    </ul>
+                </div>
+
+                <!-- Колонка 3: студентам -->
+                <div class="footer__col">
+                    <h4 class="footer__col-title">Студентам</h4>
+                    <ul class="footer__links">
+                        <li><a href="{{ url_for('auth.register') }}">Регистрация</a></li>
+                        <li><a href="{{ url_for('auth.login') }}">Войти</a></li>
+                        <li><a href="{{ url_for('tests.test_list') if current_user.is_authenticated else url_for('auth.login') }}">Все тесты</a></li>
+                    </ul>
+                </div>
+
+                <!-- Колонка 4: документы -->
+                <div class="footer__col">
+                    <h4 class="footer__col-title">Документы</h4>
+                    <ul class="footer__links">
+                        <li><a href="#">Политика конфиденциальности</a></li>
+                        <li><a href="#">Условия использования</a></li>
+                        <li><a href="#">Пользовательское соглашение</a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer__divider"></div>
+
+        <div class="footer__bottom">
+            <div class="footer__container footer__container--bottom">
+                <p class="footer__copy">&copy; TestPlatform 2024. Все права защищены.</p>
+                <p class="footer__tagline">Образование нового поколения</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

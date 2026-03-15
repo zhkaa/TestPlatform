@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% block title %}Полезные ссылки — TestPlatform{% endblock %}
+{% block body_class %}page-links{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+    <div class="page-hero__container">
+        <div class="page-hero__badge"><i class="fas fa-link"></i> Полезные ссылки</div>
+        <h1 class="page-hero__title">Полезные<br><span>ресурсы</span></h1>
+        <p class="page-hero__subtitle">Подборка образовательных платформ, инструментов и сайтов для студентов и преподавателей</p>
+    </div>
+</section>
+
+<section class="links-section">
+    <div class="about-container">
+
+        <div class="links-grid">
+
+            <!-- Образовательные платформы -->
+            <div class="links-category">
+                <div class="links-category__header">
+                    <div class="links-category__icon" style="background:#eef2ff;color:#4f46e5">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Образовательные платформы</h3>
+                </div>
+                <div class="links-list">
+                    <a href="https://www.coursera.org" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>Coursera</strong>
+                            <span>Онлайн-курсы от ведущих университетов мира</span>
+                        </div>
+                    </a>
+                    <a href="https://www.khanacademy.org" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>Khan Academy</strong>
+                            <span>Бесплатное образование по математике и наукам</span>
+                        </div>
+                    </a>
+                    <a href="https://stepik.org" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>Stepik</strong>
+                            <span>Российская платформа интерактивных курсов</span>
+                        </div>
+                    </a>
+                    <a href="https://www.edx.org" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>edX</strong>
+                            <span>Курсы от MIT, Harvard и других вузов</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Программирование -->
+            <div class="links-category">
+                <div class="links-category__header">
+                    <div class="links-category__icon" style="background:#d1fae5;color:#059669">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Программирование</h3>
+                </div>
+                <div class="links-list">
+                    <a href="https://developer.mozilla.org" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>MDN Web Docs</strong>
+                            <span>Документация по HTML, CSS, JavaScript</span>
+                        </div>
+                    </a>
+                    <a href="https://www.w3schools.com" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>W3Schools</strong>
+                            <span>Учебники и справочники по веб-технологиям</span>
+                        </div>
+                    </a>
+                    <a href="https://github.com" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>GitHub</strong>
+                            <span>Платформа для совместной разработки</span>
+                        </div>
+                    </a>
+                    <a href="https://stackoverflow.com" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>Stack Overflow</strong>
+                            <span>Q&A сообщество разработчиков</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Научные ресурсы -->
+            <div class="links-category">
+                <div class="links-category__header">
+                    <div class="links-category__icon" style="background:#fef3c7;color:#d97706">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Наука и исследования</h3>
+                </div>
+                <div class="links-list">
+                    <a href="https://scholar.google.com" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>Google Scholar</strong>
+                            <span>Поиск научных статей и публикаций</span>
+                        </div>
+                    </a>
+                    <a href="https://www.wikipedia.org" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>Wikipedia</strong>
+                            <span>Свободная энциклопедия</span>
+                        </div>
+                    </a>
+                    <a href="https://arxiv.org" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>arXiv</strong>
+                            <span>Препринты научных работ</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Инструменты -->
+            <div class="links-category">
+                <div class="links-category__header">
+                    <div class="links-category__icon" style="background:#fce7f3;color:#db2777">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Инструменты студента</h3>
+                </div>
+                <div class="links-list">
+                    <a href="https://www.notion.so" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>Notion</strong>
+                            <span>Заметки, задачи, база знаний</span>
+                        </div>
+                    </a>
+                    <a href="https://www.wolframalpha.com" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>Wolfram Alpha</strong>
+                            <span>Вычислительный движок знаний</span>
+                        </div>
+                    </a>
+                    <a href="https://translate.google.com" target="_blank" class="link-item">
+                        <div class="link-item__icon"><i class="fas fa-external-link-alt"></i></div>
+                        <div class="link-item__info">
+                            <strong>Google Translate</strong>
+                            <span>Переводчик для работы с иноязычными материалами</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

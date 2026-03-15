@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Предметы — TestPlatform{% endblock %}
+{% block body_class %}page-subjects{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="page__container page__container--narrow">
+
+        <div class="page__header">
+            <div>
+                <h1 class="page__title">Предметы</h1>
+                <p class="page__subtitle">Управление учебными дисциплинами</p>
+            </div>
+            <a href="{{ url_for('admin.dashboard') }}" class="btn btn--outline">
+                <i class="fas fa-arrow-left"></i> Назад
+            </a>
+        </div>
+
+        <!-- Форма добавления -->
+        <div class="card">
+            <div class="card__header">
+                <h2 class="card__title">
+                    <i class="fas fa-plus-circle"></i> Добавить предмет
+                </h2>
+            </div>
+            <div class="card__body">
+                <form method="POST" action="{{ url_for('admin.subjects') }}" class="form">
+                    <div class="form-row">
+                        <div class="form-group" style="flex:2">
+                            <label class="form-label">Название предмета</label>
+                            <input type="text" name="name" class="form-input"
+                                   placeholder="Например: Химия" required>
+                        </div>
+                        <div class="form-group" style="flex:3">
+                            <label class="form-label">Описание</label>
+                            <input type="text" name="description" class="form-input"
+                                   placeholder="Краткое описание">
+                        </div>
+                        <div class="form-group" style="flex:0; align-self:flex-end">
+                            <button type="submit" class="btn btn--primary">
+                                <i class="fas fa-plus"></i> Добавить
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Список предметов -->
+        <div class="card">
+            <div class="card__header">
+                <h2 class="card__title">
+                    <i class="fas fa-book"></i> Список предметов
+                </h2>
+            </div>
+            <div class="card__body">
+                {% if subjects %}
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Название</th>
+                                <th>Описание</th>
+                                <th>Тестов</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for subject in subjects %}
+                            <tr>
+                                <td class="text-muted">{{ loop.index }}</td>
+                                <td><strong>{{ subject.name }}</strong></td>
+                                <td class="text-muted">
+                                    {{ subject.description or '—' }}
+                                </td>
+                                <td>{{ subject.tests|length }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-book empty-state__icon"></i>
+                    <p class="empty-state__text">Предметов пока нет</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

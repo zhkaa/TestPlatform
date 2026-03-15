@@ -1,0 +1,133 @@
+{% extends 'base.html' %}
+
+{% block title %}Студенты — TestPlatform{% endblock %}
+{% block body_class %}page-students{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="page__container">
+
+        <div class="page__header">
+            <div>
+                <h1 class="page__title">Студенты</h1>
+                <p class="page__subtitle">Управление учётными записями студентов</p>
+            </div>
+        </div>
+
+        <!-- Поиск -->
+        <div class="card card--search">
+            <div class="card__body">
+                <form method="GET" action="{{ url_for('admin.students') }}" class="search-form">
+                    <div class="search-form__input-wrap">
+                        <i class="fas fa-search search-form__icon"></i>
+                        <input type="text" name="search" class="form-input search-form__input"
+                               placeholder="Поиск по имени, логину или email..."
+                               value="{{ search }}">
+                    </div>
+                    <button type="submit" class="btn btn--primary">Найти</button>
+                    {% if search %}
+                    <a href="{{ url_for('admin.students') }}" class="btn btn--outline">Сбросить</a>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card__body">
+                {% if students_data %}
+                <div class="table-wrapper">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Студент</th>
+                                <th>Email</th>
+                                <th>Тестов пройдено</th>
+                                <th>Сдано</th>
+                                <th>Средний балл</th>
+                                <th>Регистрация</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in students_data %}
+                            <tr class="{% if not item.student.is_active %}table-row--disabled{% endif %}">
+                                <td class="text-muted">{{ loop.index }}</td>
+                                <td>
+                                    <div class="student-info">
+                                        <div class="student-info__avatar">
+                                            {{ item.student.full_name[0].upper() }}
+                                        </div>
+                                        <div>
+                                            <strong>{{ item.student.full_name }}</strong>
+                                            <div class="text-muted text-sm">@{{ item.student.username }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-muted">{{ item.student.email }}</td>
+                                <td>{{ item.total_tests }}</td>
+                                <td>
+                                    {% if item.total_tests > 0 %}
+                                        {{ item.passed_tests }}/{{ item.total_tests }}
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if item.avg_score > 0 %}
+                                        <span class="
+                                            {% if item.avg_score >= 80 %}text-success
+                                            {% elif item.avg_score >= 60 %}text-warning
+                                            {% else %}text-danger{% endif %}">
+                                            {{ item.avg_score }}%
+                                        </span>
+                                    {% else %}
+                                        <span class="text-muted">—</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-muted">
+                                    {{ item.student.created_at.strftime('%d.%m.%Y') }}
+                                </td>
+                                <td>
+                                    {% if item.student.is_active %}
+                                        <span class="badge badge--success">Активен</span>
+                                    {% else %}
+                                        <span class="badge badge--danger">Заблокирован</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <form method="POST"
+                                          action="{{ url_for('admin.toggle_student', user_id=item.student.id) }}"
+                                          onsubmit="return confirm('Изменить статус студента?')">
+                                        <button type="submit"
+                                                class="btn btn--ghost btn--sm
+                                                {% if item.student.is_active %}btn--danger{% else %}btn--success{% endif %}">
+                                            <i class="fas {% if item.student.is_active %}fa-ban{% else %}fa-check{% endif %}"></i>
+                                            {% if item.student.is_active %}Блок.{% else %}Разблок.{% endif %}
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-users empty-state__icon"></i>
+                    <p class="empty-state__text">
+                        {% if search %}
+                            Студентов по запросу «{{ search }}» не найдено
+                        {% else %}
+                            Студентов пока нет
+                        {% endif %}
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

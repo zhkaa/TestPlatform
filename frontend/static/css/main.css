@@ -1,0 +1,24 @@
+/* ================================================
+   MAIN.CSS — Главный файл стилей
+   ================================================ */
+
+/* 1. Базовые стили */
+@import url('base.css');
+
+/* 2. Страницы пользователя */
+@import url('index.css');
+@import url('login.css');
+@import url('register.css');
+@import url('dashboard.css');
+@import url('test_list.css');
+@import url('take_test.css');
+@import url('results.css');
+
+/* 3. Страницы администратора */
+@import url('admin/admin_dashboard.css');
+@import url('admin/create_test.css');
+@import url('admin/students.css');
+
+/* 4. Новые страницы */
+@import url('pages.css');
+@import url('footer.css');

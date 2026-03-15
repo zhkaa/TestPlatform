@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+{% block title %}Редактировать тест — TestPlatform{% endblock %}
+{% block body_class %}page-edit-test{% endblock %}
+
+{% block content %}
+<div class="page">
+    <div class="page__container">
+        <div class="page__header">
+            <div>
+                <h1 class="page__title">{{ test.title }}</h1>
+                <p class="page__subtitle">Редактирование теста и управление вопросами</p>
+            </div>
+            <a href="{{ url_for('teacher.dashboard') }}" class="btn btn--outline">
+                <i class="fas fa-arrow-left"></i> Назад
+            </a>
+        </div>
+        <div class="edit-test-grid">
+            <div>
+                <div class="card">
+                    <div class="card__header">
+                        <h2 class="card__title"><i class="fas fa-cog"></i> Настройки теста</h2>
+                    </div>
+                    <div class="card__body">
+                        <form method="POST" action="{{ url_for('teacher.edit_test', test_id=test.id) }}">
+                            <input type="hidden" name="action" value="update_test">
+                            <div class="form-group">
+                                <label class="form-label">Название</label>
+                                <input type="text" name="title" class="form-input" value="{{ test.title }}" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Описание</label>
+                                <textarea name="description" class="form-textarea" rows="2">{{ test.description or '' }}</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Предмет</label>
+                                <select name="subject_id" class="form-select">
+                                    {% for subject in subjects %}
+                                    <option value="{{ subject.id }}" {% if subject.id == test.subject_id %}selected{% endif %}>
+                                        {{ subject.name }}
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Время (мин.)</label>
+                                    <input type="number" name="time_limit" class="form-input" value="{{ test.time_limit }}" min="1">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Мин. балл (%)</label>
+                                    <input type="number" name="passing_score" class="form-input" value="{{ test.passing_score }}" min="1" max="100">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-checkbox">
+                                    <input type="checkbox" name="is_active" {% if test.is_active %}checked{% endif %}>
+                                    <span class="form-checkbox__mark"></span>
+                                    Тест активен (виден студентам)
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--full">
+                                <i class="fas fa-save"></i> Сохранить
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <div class="card card--info">
+                    <div class="card__body">
+                        <div class="info-row"><span>Вопросов:</span><strong>{{ questions|length }}</strong></div>
+                        <div class="info-row"><span>Макс. баллов:</span><strong>{{ questions|sum(attribute='points') }}</strong></div>
+                        <div class="info-row"><span>Прохождений:</span><strong>{{ test.results|length }}</strong></div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="card">
+                    <div class="card__header">
+                        <h2 class="card__title"><i class="fas fa-plus-circle"></i> Добавить вопрос</h2>
+                    </div>
+                    <div class="card__body">
+                        <form method="POST" action="{{ url_for('teacher.edit_test', test_id=test.id) }}" id="addQuestionForm">
+                            <input type="hidden" name="action" value="add_question">
+                            <div class="form-group">
+                                <label class="form-label">Текст вопроса</label>
+                                <textarea name="question_text" class="form-textarea" rows="2" placeholder="Введите вопрос..." required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Тип вопроса</label>
+                                    <select name="question_type" class="form-select" id="questionType" onchange="toggleQuestionType()">
+                                        <option value="single">Один ответ</option>
+                                        <option value="multiple">Несколько ответов</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Баллов</label>
+                                    <input type="number" name="points" class="form-input" value="1" min="1" max="10">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Варианты ответов</label>
+                                <p class="form-hint" id="answerHint">Отметьте один правильный ответ</p>
+                                <div id="answersContainer">
+                                    {% for i in range(4) %}
+                                    <div class="answer-row">
+                                        <input type="radio" name="correct_answer[]" value="{{ i }}" class="answer-row__check" id="correct_{{ i }}">
+                                        <input type="text" name="answer_text[]" class="form-input answer-row__input" placeholder="Вариант ответа {{ i + 1 }}">
+                                        <button type="button" class="btn btn--ghost btn--sm" onclick="removeAnswer(this)" {% if i < 2 %}style="visibility:hidden"{% endif %}>
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                <button type="button" class="btn btn--outline btn--sm" onclick="addAnswer()" style="margin-top:8px">
+                                    <i class="fas fa-plus"></i> Добавить вариант
+                                </button>
+                            </div>
+                            <button type="submit" class="btn btn--success btn--full">
+                                <i class="fas fa-plus"></i> Добавить вопрос
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                {% if questions %}
+                <div class="card">
+                    <div class="card__header">
+                        <h2 class="card__title"><i class="fas fa-list"></i> Вопросы ({{ questions|length }})</h2>
+                    </div>
+                    <div class="card__body card__body--no-padding">
+                        {% for question in questions %}
+                        <div class="question-item">
+                            <div class="question-item__header">
+                                <span class="question-item__num">{{ loop.index }}</span>
+                                <span class="badge {% if question.question_type == 'single' %}badge--blue{% else %}badge--purple{% endif %}">
+                                    {{ 'Один ответ' if question.question_type == 'single' else 'Несколько' }}
+                                </span>
+                                <span class="badge badge--secondary">{{ question.points }} балл(ов)</span>
+                                <form method="POST" action="{{ url_for('teacher.delete_question', question_id=question.id) }}"
+                                      style="margin-left:auto" onsubmit="return confirm('Удалить этот вопрос?')">
+                                    <button type="submit" class="btn btn--ghost btn--sm btn--danger">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                            <p class="question-item__text">{{ question.text }}</p>
+                            <div class="question-item__answers">
+                                {% for answer in question.answers %}
+                                <div class="question-item__answer {% if answer.is_correct %}question-item__answer--correct{% endif %}">
+                                    <i class="fas {% if answer.is_correct %}fa-check-circle{% else %}fa-circle{% endif %}"></i>
+                                    {{ answer.text }}
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+{% endblock %}

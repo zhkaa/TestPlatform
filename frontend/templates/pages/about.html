@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}О нас — TestPlatform{% endblock %}
+{% block body_class %}page-about{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="page-hero">
+    <div class="page-hero__container">
+        <div class="page-hero__badge"><i class="fas fa-info-circle"></i> О платформе</div>
+        <h1 class="page-hero__title">Мы делаем обучение<br><span>эффективнее</span></h1>
+        <p class="page-hero__subtitle">TestPlatform — образовательная платформа для проведения онлайн-тестирований в учебных заведениях</p>
+    </div>
+</section>
+
+<!-- Миссия -->
+<section class="about-section">
+    <div class="about-container">
+        <div class="about-mission">
+            <div class="about-mission__text">
+                <h2>Наша миссия</h2>
+                <p>Мы создаём инструменты, которые помогают преподавателям эффективно оценивать знания студентов, а студентам — получать мгновенную обратную связь о своих успехах.</p>
+                <p>Платформа разработана с учётом потребностей современного образования: простой интерфейс, надёжность, доступность с любого устройства.</p>
+                <div class="about-mission__stats">
+                    <div class="about-stat">
+                        <div class="about-stat__num">500+</div>
+                        <div class="about-stat__label">Студентов</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="about-stat__num">50+</div>
+                        <div class="about-stat__label">Преподавателей</div>
+                    </div>
+                    <div class="about-stat">
+                        <div class="about-stat__num">1000+</div>
+                        <div class="about-stat__label">Тестов пройдено</div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-mission__image">
+                <div class="about-image-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>TestPlatform</span>
+                    <p>Образование нового поколения</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Ценности -->
+<section class="about-values">
+    <div class="about-container">
+        <h2 class="section-title">Наши ценности</h2>
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-card__icon" style="background:#eef2ff;color:#4f46e5"><i class="fas fa-shield-alt"></i></div>
+                <h3>Надёжность</h3>
+                <p>Стабильная работа платформы 24/7. Ваши данные и результаты всегда в безопасности.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-card__icon" style="background:#d1fae5;color:#059669"><i class="fas fa-bolt"></i></div>
+                <h3>Простота</h3>
+                <p>Интуитивный интерфейс без лишнего. Начать работу можно за несколько минут.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-card__icon" style="background:#fef3c7;color:#d97706"><i class="fas fa-chart-line"></i></div>
+                <h3>Аналитика</h3>
+                <p>Детальная статистика помогает отслеживать прогресс каждого студента.</p>
+            </div>
+            <div class="value-card">
+                <div class="value-card__icon" style="background:#fce7f3;color:#db2777"><i class="fas fa-heart"></i></div>
+                <h3>Забота</h3>
+                <p>Мы постоянно улучшаем платформу основываясь на отзывах пользователей.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Команда -->
+<section class="about-team">
+    <div class="about-container">
+        <h2 class="section-title">Команда проекта</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-card__avatar" style="background: linear-gradient(135deg,#4f46e5,#7c3aed)">АИ</div>
+                <h3 class="team-card__name">Алматов Иван</h3>
+                <p class="team-card__role">Full-stack разработчик</p>
+                <p class="team-card__desc">Разработка backend и frontend части платформы</p>
+            </div>
+            <div class="team-card">
+                <div class="team-card__avatar" style="background: linear-gradient(135deg,#059669,#0d9488)">СМ</div>
+                <h3 class="team-card__name">Сейткали Мадина</h3>
+                <p class="team-card__role">UI/UX дизайнер</p>
+                <p class="team-card__desc">Проектирование интерфейсов и пользовательского опыта</p>
+            </div>
+            <div class="team-card">
+                <div class="team-card__avatar" style="background: linear-gradient(135deg,#d97706,#ef4444)">НА</div>
+                <h3 class="team-card__name">Нурланов Арман</h3>
+                <p class="team-card__role">Руководитель проекта</p>
+                <p class="team-card__desc">Координация разработки и взаимодействие с заказчиками</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
